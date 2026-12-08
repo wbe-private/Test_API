@@ -39,7 +39,7 @@ An HTML report is written to `reports/report.html`.
 Restful-Booker contains intentional bugs. Failing tests document behaviour that differs from the spec or from common REST practice:
 
 - `POST /auth` with wrong credentials returns `200` with `{"reason": "Bad credentials"}` instead of `401`.
-- `DELETE /booking/:id` and `GET /ping` return `201 Created` instead of `200` / `204`.
+- `DELETE /booking/:id` and `GET /ping` return `201` (as defined in the spec). The HTTP response should be `200` / `204`.
 - Invalid data (wrong types, wrong date formats, checkout before checkin) is accepted with `200`; some date formats are stored as `0NaN-aN-aN`.
 - The `checkin` filter behaves like `>` instead of the documented `>=`.
 - The `checkout` filter on its own is ignored and returns all bookings.
