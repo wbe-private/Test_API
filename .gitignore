@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment (recreate with `uv sync`)
+.venv/
+
+# pytest
+.pytest_cache/
+reports/
+
+# IDE
+.idea/
+.vscode/
+
+# Local Claude Code settings
+.claude/settings.local.json
