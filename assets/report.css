@@ -1,0 +1,9 @@
+/* Extra styles for the pytest-html report (see addopts in pyproject.toml):
+   black text instead of pytest-html's default grey. */
+body,
+a,
+#results-table,
+.filters button,
+.collapse button {
+  color: #000;
+}

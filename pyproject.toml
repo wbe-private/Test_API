@@ -13,7 +13,7 @@ dependencies = [
 
 [tool.pytest.ini_options]
 testpaths = ["src"]
-addopts = "--html=reports/report.html --self-contained-html"
+addopts = "--html=reports/report.html --self-contained-html --css=assets/report.css"
 
 [project.scripts]
 test-api = "test_api:main"
