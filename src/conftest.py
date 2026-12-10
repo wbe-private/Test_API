@@ -9,8 +9,10 @@ from data import VALID_BOOKING, DATE_FILTER_BOOKING
 from helpers import get_token, create_booking, delete_booking
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def token():
+    # a fresh token for every test: the shared server sometimes stops accepting
+    # older tokens during a run, and the cookie-token tests then fail with 403
     return get_token()
 
 @pytest.fixture

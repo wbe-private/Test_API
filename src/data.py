@@ -63,14 +63,16 @@ AUTH_HEADERS = {
 }
 
 #------------------Partial update---------------------------------#
-# one change per parameter, each sends only that parameter (values from UPDATED_BOOKING)
+# one change per parameter, each sends only that parameter (values from UPDATED_BOOKING).
+# The dates stay valid on their own against VALID_BOOKING (2025-01-01 to 2026-01-01)
+# and also when applied one after the other.
 PARTIAL_UPDATES = {
     "firstname": {"firstname": UPDATED_BOOKING["firstname"]},
     "lastname": {"lastname": UPDATED_BOOKING["lastname"]},
     "totalprice": {"totalprice": UPDATED_BOOKING["totalprice"]},
     "depositpaid": {"depositpaid": UPDATED_BOOKING["depositpaid"]},
-    "checkin": {"bookingdates": {"checkin": UPDATED_BOOKING["bookingdates"]["checkin"]}},
-    "checkout": {"bookingdates": {"checkout": UPDATED_BOOKING["bookingdates"]["checkout"]}},
+    "checkin": {"bookingdates": {"checkin": "2025-06-01"}},
+    "checkout": {"bookingdates": {"checkout": "2026-06-01"}},
     "additionalneeds": {"additionalneeds": UPDATED_BOOKING["additionalneeds"]},
 }
 
